@@ -1,0 +1,20 @@
+composer create-project laravel/laravel smartlibrary-backend
+cd smartlibrary-backend
+php artisan install:api
+
+composer install
+
+composer require laravel/sanctum
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan migrate
+
+php artisan make:controller API/AuthController
+php artisan make:controller API/CategoryController
+php artisan make:controller API/BookController
+php artisan make:controller API/BorrowingController
+php artisan make:controller API/ReportController
+
+php artisan make:model Category -m
+php artisan make:model Book -m
+php artisan make:model Borrowing -m
+
